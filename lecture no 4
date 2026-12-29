@@ -1,0 +1,44 @@
+from operator import add
+
+
+student = {
+    "name" : "narendra modi ", 
+    "subjects" : ["phython" , "C" , "dhruv rathee modi best friend"],
+    "topics" : ("dhruv rathee became modi s best friend dikha dolly chaiwala ke stall pe unka bhaichara","set"),
+    "age" : 35,
+    "is_adult" : True,
+    12.99 : 94.4 
+
+} 
+
+student.update({"name" : "david beckham" , "age" : 23})  
+
+print(student) 
+
+
+
+
+
+
+collection = {"hala madrid" , "kylian yamal" , "lionel ronaldo" , "cristiano messi" } 
+
+
+ 
+print(collection.pop()) 
+print(collection.pop()) 
+print(collection.pop()) 
+
+
+set1 = {1,2,3} 
+set2 = {4,5,6} 
+print(set1.union(set2))    
+
+
+
+dictionary = { 
+  "cat" : " a small animal",
+   "table" : ["a piece of furniture", "used for eating or working"],
+
+}
+
+print(dictionary) 
