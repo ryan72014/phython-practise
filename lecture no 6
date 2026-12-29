@@ -1,0 +1,40 @@
+#function definition 
+#def calc_sum(a, b):  #parameters 
+   # return a + b 
+#sum = calc_sum(178, 31222)   #function call ; arguments  
+#print(sum)cities = ["dehli","gurugram", "noida", "pune", "mumbai" ] 
+
+
+
+#cities = ["dehli","gurugram","noida","pune","mumbai"]  
+#heroes = ["ironman","thor","captain america","shaktiman"]  
+
+#def print_len(list): 
+    #print(len(list))
+
+#def print_list(list):
+    ##for item in list:
+        #(item, end=" ") 
+
+#print_list(heroes) 
+
+
+
+
+
+
+
+
+
+
+
+
+#def show(n) :
+    #if (n==0):
+       # return 
+
+   # print(n) 
+    #show(n-1) 
+    #print("END") 
+
+#show(3) 
