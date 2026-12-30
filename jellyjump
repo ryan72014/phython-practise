@@ -1,0 +1,96 @@
+import random
+import sys
+import pygame
+
+WIDTH, HEIGHT = 480, 640
+GRAVITY, SWIM = 0.35, -6.5
+SPEED, GAP, ROCK_W = 3, 190, 80
+
+pygame.init()
+screen = pygame.display.set_mode((WIDTH, HEIGHT))
+pygame.display.set_caption("Jelly Jump")
+clock = pygame.time.Clock()
+font = pygame.font.Font(None, 40)
+
+
+def new_rock(x):
+    top = random.randint(70, HEIGHT - GAP - 70)
+    return {"x": x, "top": top, "passed": False}
+
+
+def reset():
+    rocks = [new_rock(WIDTH + i * 260) for i in range(3)]
+    return HEIGHT / 2, 0, rocks, 0
+
+
+def draw_text(text, y):
+    img = font.render(text, True, (255, 255, 255))
+    screen.blit(img, img.get_rect(center=(WIDTH / 2, y)))
+
+
+y, velocity, rocks, score = reset()
+state = "start"
+best = 0
+
+while True:
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            pygame.quit()
+            sys.exit()
+        pressed = (event.type == pygame.KEYDOWN and event.key == pygame.K_SPACE) \
+            or event.type == pygame.MOUSEBUTTONDOWN
+        if pressed:
+            if state == "over":
+                y, velocity, rocks, score = reset()
+                state = "start"
+            else:
+                state = "play"
+                velocity = SWIM
+
+    jelly = pygame.Rect(105, int(y) - 18, 34, 36)
+
+    if state == "play":
+        velocity += GRAVITY
+        y += velocity
+        jelly.y = int(y) - 18
+
+        for rock in rocks:
+            rock["x"] -= SPEED
+            upper = pygame.Rect(rock["x"], 0, ROCK_W, rock["top"])
+            lower = pygame.Rect(rock["x"], rock["top"] + GAP, ROCK_W, HEIGHT)
+            if jelly.colliderect(upper) or jelly.colliderect(lower):
+                state = "over"
+            if not rock["passed"] and rock["x"] + ROCK_W < jelly.left:
+                rock["passed"] = True
+                score += 1
+                best = max(best, score)
+
+        if rocks[0]["x"] < -ROCK_W:
+            rocks.pop(0)
+            rocks.append(new_rock(rocks[-1]["x"] + 260))
+
+        if y < 0 or y > HEIGHT:
+            state = "over"
+
+    # Draw sea, coral rocks and jellyfish
+    screen.fill((12, 40, 80))
+    for rock in rocks:
+        for top, height in ((0, rock["top"]), (rock["top"] + GAP, HEIGHT)):
+            pygame.draw.rect(screen, (190, 80, 100),
+                             (rock["x"], top, ROCK_W, height), border_radius=30)
+
+    cx, cy = jelly.center
+    for dx in (-12, -4, 4, 12):
+        pygame.draw.line(screen, (210, 160, 255), (cx + dx, cy), (cx + dx - 4, cy + 22), 3)
+    pygame.draw.ellipse(screen, (180, 120, 255), (cx - 20, cy - 20, 40, 28))
+    pygame.draw.circle(screen, (20, 20, 40), (cx - 6, cy - 7), 3)
+    pygame.draw.circle(screen, (20, 20, 40), (cx + 8, cy - 7), 3)
+
+    draw_text(f"Score: {score}   Best: {best}", 30)
+    if state == "start":
+        draw_text("Press SPACE or click to swim", 200)
+    elif state == "over":
+        draw_text("Game Over! Press SPACE", 200)
+
+    pygame.display.flip()
+    clock.tick(60)
